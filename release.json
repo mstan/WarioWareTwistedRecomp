@@ -1,0 +1,13 @@
+{
+  "version": "0.0.3",
+  "name": "WarioWare: Twisted!",
+  "target": "WarioWareTwistedRecomp",
+  "repository": "mstan/WarioWareTwistedRecomp",
+  "default_variant": "usa",
+  "variants": {
+    "usa": {
+      "rom_sha1": "f0102d0d6f7596fe853d5d0a94682718278e083a",
+      "config": "variants/warioware_twisted/game.toml"
+    }
+  }
+}

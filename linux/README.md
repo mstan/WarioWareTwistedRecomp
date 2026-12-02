@@ -46,39 +46,7 @@ Fullscreen and windowed modes are available in the display settings.
 
 ## Building and packaging
 
-Use a Linux C++20 compiler, CMake, Ninja and the SDL2, OpenGL, FreeType and
-HarfBuzz development packages. For distribution, build in the official
-[Steam Runtime SDK](https://github.com/ValveSoftware/steam-runtime) rather than
-linking against a newer development machine's libraries.
-
-From the source checkout, initialize its submodules and provide the supported
-ROM at `variants/warioware_twisted/roms/warioware_twisted_usa.gba` and BIOS at
-`gbarecomp/bios/gba_bios.bin`. Build the pinned compiler and regenerate both
-native corpora:
-
-```sh
-cmake -S gbarecomp -B build-compiler -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build-compiler --target gba_recompile --parallel 2
-build-compiler/gba_recompile --bios gbarecomp/bios/gba_bios.bin \
-  --config gbarecomp/bios/gba_bios.toml --out gbarecomp/src/runtime/generated_bios
-build-compiler/gba_recompile \
-  --rom variants/warioware_twisted/roms/warioware_twisted_usa.gba \
-  --config variants/warioware_twisted/game.toml \
-  --out variants/warioware_twisted/generated
-cmake -S . -B build-linux -G Ninja -DCMAKE_BUILD_TYPE=Release \
-  -DGBARECOMP_SELFHEAL_RECOMPILE_DEFAULT=OFF
-cmake --build build-linux --target WarioWareTwistedRecomp --parallel 2
-python3 tools/package_linux.py --build-dir build-linux \
-  --sdl-library /usr/lib/x86_64-linux-gnu/libSDL2-2.0.so.0 \
-  --sdl-license /usr/share/doc/libsdl2-2.0-0/copyright \
-  --sdl3-library /usr/lib/x86_64-linux-gnu/libSDL3.so.0 \
-  --sdl3-license /usr/share/doc/libsdl3-0/copyright \
-  --output WarioWareTwistedRecomp-linux-x86_64-review.tar.gz
-```
-
-Use the SDK's GCC toolchain. Its older Clang 11/libstdc++ 10 combination cannot
-parse the C++20 ranges headers. Do not include generated code, ROMs, BIOS files,
-test snapshots or imported user data in the distribution.
-
-The SDK's SDL2 provider loads SDL3 dynamically. Include both matching libraries;
-`ldd` on SDL2-compat does not list its `dlopen` backend.
+Use the engine's shared Linux build and packager from the source checkout, as
+described in the main README. It generates game and BIOS code inside the build
+tree and stages runtime libraries and their notices. Do not commit generated
+code, original images, test snapshots or imported user data.

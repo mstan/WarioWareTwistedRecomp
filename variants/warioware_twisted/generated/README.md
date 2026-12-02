@@ -1,6 +1,5 @@
-# Generated source
+# Generated code
 
-Run `tools/regen.ps1` from the project root to regenerate the static
-translation from the locally supplied ROM. Generated files are intentionally
-gitignored because they are derived from copyrighted cartridge data.
-
+The engine build entry generates translated game code under the selected build
+directory. Generated translation units and BIOS output are never committed.
+Change title metadata or the shared recompiler, then rebuild through the engine.
